@@ -15,7 +15,7 @@ description: >
 
 # HarmonyOS (鸿蒙) Development
 
-Covers HarmonyOS 7 / API 26.0.0 Release and existing HarmonyOS 6.1 / 6.1.1 (API 23 / 24) native apps. Primary language is **ArkTS** and the primary UI framework is **ArkUI**. For new projects use the API 26 Release toolchain; for existing projects inspect SDK settings before changing them. Set `compatibleSdkVersion` from device coverage and protect newer calls on older devices.
+Covers HarmonyOS 7 and existing HarmonyOS 6.1 / 6.1.1 (API 23 / 24) native apps using **ArkTS** and **ArkUI**. Default to API 26.0.0 Release for new projects. Choose 26.0.1 Release only for a needed feature, such as NavDestination preloading (see `references/navigation.md`). Preserve existing SDK settings unless migration is requested; choose `compatibleSdkVersion` from device coverage.
 
 Read `references/platform-baseline.md` for SDK selection, `references/api26-release.md` for migration, and `references/ndk-napi.md` for C/C++ bindings, threads, async work, and ownership. Other task-specific references are routed through `references/README.md`.
 
@@ -28,10 +28,10 @@ Read `references/platform-baseline.md` for SDK selection, `references/api26-rele
 | UI framework | **ArkUI** declarative (ArkUI-X for cross-platform) |
 | Compiler | **ArkCompiler** — AOT to native machine code; LiteActor concurrency |
 | Package manager | **ohpm** — `oh-package.json5`; registry at DevEco Service (OHPM Central) |
-| IDE | Verified Release pairing: **DevEco Studio 26.0.0.821**, SDK **26.0.0 Release**. Check official updates for later IDE patches |
+| IDE | Windows/macOS: DevEco Studio 26.0.0.821 shipped with SDK 26.0.0 Release; .851 and .865 are IDE patches on that line. For SDK 26.0.1 Release use DevEco Studio 26.0.1.450 |
 | App model | **Stage model** (FA model is legacy — don't use in new apps) |
 | Packaging | HAP (entry/feature), HSP (shared package), HAR (static archive), atomic .app |
-| Recommended API | **API 26 Release for new projects; preserve existing project settings and choose compatible SDK from device coverage** |
+| Recommended API | **26.0.0 Release by default; 26.0.1 Release on demand.** Keep target and minimum compatibility separate from compile SDK |
 | Sample catalog | https://developer.huawei.com/consumer/cn/samples/ |
 
 **Release timeline (recent):**

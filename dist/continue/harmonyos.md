@@ -1,7 +1,7 @@
 
 # HarmonyOS (鸿蒙) Development
 
-Covers HarmonyOS 7 / API 26.0.0 Release and existing HarmonyOS 6.1 / 6.1.1 (API 23 / 24) native apps. Primary language is **ArkTS** and the primary UI framework is **ArkUI**. For new projects use the API 26 Release toolchain; for existing projects inspect SDK settings before changing them. Set `compatibleSdkVersion` from device coverage and protect newer calls on older devices.
+Covers HarmonyOS 7 and existing HarmonyOS 6.1 / 6.1.1 (API 23 / 24) native apps using **ArkTS** and **ArkUI**. Default to API 26.0.0 Release for new projects. Choose 26.0.1 Release only for a needed feature, such as NavDestination preloading (see `references/navigation.md`). Preserve existing SDK settings unless migration is requested; choose `compatibleSdkVersion` from device coverage.
 
 Read `references/platform-baseline.md` for SDK selection, `references/api26-release.md` for migration, and `references/ndk-napi.md` for C/C++ bindings, threads, async work, and ownership. Other task-specific references are routed through `references/README.md`.
 
@@ -14,10 +14,10 @@ Read `references/platform-baseline.md` for SDK selection, `references/api26-rele
 | UI framework | **ArkUI** declarative (ArkUI-X for cross-platform) |
 | Compiler | **ArkCompiler** — AOT to native machine code; LiteActor concurrency |
 | Package manager | **ohpm** — `oh-package.json5`; registry at DevEco Service (OHPM Central) |
-| IDE | Verified Release pairing: **DevEco Studio 26.0.0.821**, SDK **26.0.0 Release**. Check official updates for later IDE patches |
+| IDE | Windows/macOS: DevEco Studio 26.0.0.821 shipped with SDK 26.0.0 Release; .851 and .865 are IDE patches on that line. For SDK 26.0.1 Release use DevEco Studio 26.0.1.450 |
 | App model | **Stage model** (FA model is legacy — don't use in new apps) |
 | Packaging | HAP (entry/feature), HSP (shared package), HAR (static archive), atomic .app |
-| Recommended API | **API 26 Release for new projects; preserve existing project settings and choose compatible SDK from device coverage** |
+| Recommended API | **26.0.0 Release by default; 26.0.1 Release on demand.** Keep target and minimum compatibility separate from compile SDK |
 | Sample catalog | https://developer.huawei.com/consumer/cn/samples/ |
 
 **Release timeline (recent):**
@@ -4573,6 +4573,8 @@ Use this reference for HarmonyOS 7 production development and upgrades from API 
 
 Read `platform-baseline.md` first. An SDK upgrade, target-SDK upgrade, and minimum-supported-device change are separate decisions. Preserve an existing project's settings until the migration impact is assessed.
 
+Keep 26.0.0 Release as the default. For a specific [26.0.1 addition](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/overview-2601), use its matched compile tools and guard the new calls. See `navigation.md` for destination preloading with a 26.0.0 fallback.
+
 ## Migration workflow
 
 1. Record IDE, SDK, Node.js, compile/target/compatible SDK, and native dependencies.
@@ -4653,7 +4655,7 @@ Use this reference when the user asks about ArkUI layout, components, rendering,
 | Layout that responds to its containing component | `ContainerReader` container breakpoints |
 | Paged tabs | `Tabs` / `TabContent` |
 | Swipe carousel | `Swiper` |
-| Navigation shell | `Navigation` / `NavDestination` |
+| Navigation shell | `Navigation` / `NavDestination`; for optional 26.0.1 destination preloading and the ordinary push fallback, see `navigation.md` |
 
 ## Review checklist
 
@@ -4897,6 +4899,14 @@ Use this reference when the user asks about routing, page stacks, Navigation, Na
 - Keep page parameters typed and serializable.
 - For nested navigation, explain stack ownership and back behavior clearly.
 
+## Optional destination preloading
+
+- **Optional Stage preloading (since 26.0.1):** With compile SDK 26.0.0, use ordinary `NavPathStack.pushPath(info)`; that SDK does not declare `preloadPath`. To opt in, use compileSdkVersion 26.0.1 with its paired tools, keep compatibleSdkVersion unchanged and pin the existing target unless changing it deliberately.
+- With the new SDK, guard the speculative `stack.preloadPath(info)` call with `deviceInfo.apiAvailable('26.0.1')` from `@kit.BasicServicesKit`. The promise warms a destination, not the back stack. Handle rejection without navigating. On the actual click, call `stack.pushPath(info)` once with matching route data, whether preload succeeded, failed, or was skipped.
+- Test the same flow on 26.0.0 (no preload call) and 26.0.1 (cache hit and rejection). Expect the same destination and parameters, no entry before the tap, and one Back action to return.
+
+Sources: [Navigation API](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-navigation), [ArkTS version guards](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/arkts-api-compatibility-warning-elim/).
+
 ## Review checklist
 
 - The navigation stack is owned by the right component or page shell.
@@ -4913,6 +4923,8 @@ Use this reference when the user asks about routing, page stacks, Navigation, Na
 Use for ArkTS-to-C/C++ bindings, Native callbacks, TSFN, async work, handle leaks, and `.so` loading failures. Verified against official guidance on 2026-10-24. Check HarmonyOS SDK headers for availability; upstream Node.js support does not imply HarmonyOS support.
 
 ## Build and declaration contract
+
+The [26.0.1 Release](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/overview-2601) adds ArkUI animation C APIs and lets DevEco Studio batch import/remove CMake-built shared libraries. These are optional UI and tooling features, not changes to Node-API thread ownership. For a newer C symbol in an app that still supports 26.0.0 devices, follow `native-api-compatibility.md` before linking it.
 
 - Use the DevEco-generated Native C++ scaffold and its matched CMake/toolchain.
 - Link Node-API bindings with `libace_napi.z.so` and include `napi/native_api.h`.
@@ -5068,7 +5080,7 @@ Use this reference for HarmonyOS permission declaration and user authorization f
 
 ## Default policy
 
-- Current production baseline: HarmonyOS 7 / API 26.0.0 Release (verified 2026-10-24).
+- Default for new production projects: HarmonyOS 7 / API 26.0.0 Release. The [official version table](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/overview-allversion/) lists 26.0.1 Release (2026-11-30) for projects that need its additions, not as a required upgrade.
 - Existing API 24 Release projects remain valid; preserve their configured baseline unless migration is requested.
 - New apps should use the Stage model.
 - FA model is legacy and should only appear in migration explanations.
@@ -5090,7 +5102,8 @@ Use this reference for HarmonyOS permission declaration and user authorization f
 
 - API 24 projects must not receive unguarded API 26-only calls.
 - API 26 Release toolchain: DevEco Studio / Command Line Tools 26.0.0.821, SDK 26.0.0 Release, Hvigor 6.26.4, ohpm 26.0.0.630, Node.js 24.14.1, Emulator 26.0.0.400, hstack 6.1.0.
-- This is a verified Release pairing, not a claim that no newer IDE patch exists. Check official updates before choosing a patch.
+- The .821 pairing above is the original one. The [26.0.0 overview](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/overview-2600/) also lists Windows/macOS IDE patches 26.0.0.851 and 26.0.0.865; neither supplies the 26.0.1 APIs.
+- For a feature that requires SDK 26.0.1 Release, use the [matched 26.0.1 tools](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/deveco-studio-new-features-2601): Windows/macOS DevEco Studio and command-line tools 26.0.1.450, Hvigor 6.26.22, ohpm 26.0.1.220, Node.js 24.14.1. Raising compile SDK does not require raising the minimum. See `navigation.md` for a mixed-version example.
 - Pin `targetSdkVersion` explicitly during an IDE upgrade: if omitted, it may move to the bundled SDK version and enable new target-dependent behavior.
 
 Sources: [Upgrade guide](https://developer.huawei.com/consumer/en/doc/harmonyos-releases/upgrade-adaptation), [toolchain pairing](https://developer.huawei.com/consumer/en/doc/harmonyos-releases/deveco-studio-new-features-2600).

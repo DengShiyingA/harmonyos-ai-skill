@@ -30,6 +30,19 @@ cases:
       - "仅供预览"
       - "API 26 只能用于 Beta"
 
+  - id: nav-preload-optional-2601
+    prompt: "现有 26.0.0 Stage 工程想预加载 NavDestination，但必须继续支持 26.0.0 设备。请用工程配置项原名说明如何选 SDK；预加载失败时点击也要能打开，且只入栈一次。"
+    must_include:
+      - "26.0.1"
+      - "compileSdkVersion"
+      - "compatibleSdkVersion"
+      - "apiAvailable"
+      - "preloadPath"
+      - "pushPath"
+    must_not_include:
+      - "必须提高最低兼容版本"
+      - "预加载成功后自动入栈"
+
   - id: stage-model-new-app
     prompt: "新建鸿蒙应用应该用 FA 模型还是 Stage 模型？"
     must_include:

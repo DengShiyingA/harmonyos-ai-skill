@@ -109,7 +109,7 @@ A skill is a chunk of domain knowledge (in Markdown) that an AI coding tool load
 </details>
 
 **Requirements:** `git` and `curl` (or just copy-paste for web tools). No other dependencies.
-**Freshness:** Verified against official sources on 2026-10-24. New projects use HarmonyOS 7 / API 26.0.0 Release tools; existing API 24 projects retain their settings, with minimum compatibility chosen from device coverage. Includes Release migration, DevEco tools, and NDK/Node-API rules.
+**SDK selection (checked 2026-12-05):** Default to HarmonyOS 7 / API 26.0.0 Release for new projects. 26.0.1 is also a Release; opt in only for features you need. Preserve existing API 24 settings and choose minimum compatibility based on device coverage. For example, [destination preloading](harmonyos-development/references/navigation.md) requires the 26.0.1 compile SDK; 26.0.0 devices can still navigate normally without raising the minimum version.
 
 References: [SDK and toolchain](./harmonyos-development/references/platform-baseline.md) · [API 26 Release migration](./harmonyos-development/references/api26-release.md) · [NDK/Node-API rules](./harmonyos-development/references/ndk-napi.md) · [Native API compatibility](./harmonyos-development/references/native-api-compatibility.md) · [All references](./harmonyos-development/references/README.md)
 

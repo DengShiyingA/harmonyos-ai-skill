@@ -8,6 +8,8 @@ Use this reference for HarmonyOS 7 production development and upgrades from API 
 
 Read `platform-baseline.md` first. An SDK upgrade, target-SDK upgrade, and minimum-supported-device change are separate decisions. Preserve an existing project's settings until the migration impact is assessed.
 
+Keep 26.0.0 Release as the default. For a specific [26.0.1 addition](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/overview-2601), use its matched compile tools and guard the new calls. See `navigation.md` for destination preloading with a 26.0.0 fallback.
+
 ## Migration workflow
 
 1. Record IDE, SDK, Node.js, compile/target/compatible SDK, and native dependencies.

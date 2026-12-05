@@ -109,7 +109,7 @@ Skill 是一段领域知识（Markdown 格式），AI 编程工具会在对话�
 </details>
 
 **依赖：** 只需 `git` 和 `curl`（或直接复制粘贴）。无其他依赖。
-**保鲜度：** 2026/10/24 核对官方资料。新工程使用 HarmonyOS 7 / API 26.0.0 Release 工具链；现有 API 24 工程保留原配置，最低兼容版本按设备覆盖选择。含 Release 迁移、DevEco 工具和 NDK/Node-API 规范。
+**版本选择（2026/12/05 核对）：** 新工程默认使用 HarmonyOS 7 / API 26.0.0 Release；26.0.1 也是正式版，但只在需要新增能力时选用。现有 API 24 工程保留原配置，最低兼容版本按设备覆盖选择。例如，[导航预加载](harmonyos-development/references/navigation.md) 需要用 26.0.1 SDK 编译；在 26.0.0 设备上仍走普通导航，不必提高最低版本。
 
 专题入口：[版本与工具链](./harmonyos-development/references/platform-baseline.md) · [API 26 Release 迁移](./harmonyos-development/references/api26-release.md) · [NDK/Node-API 规范](./harmonyos-development/references/ndk-napi.md) · [Native API 兼容](./harmonyos-development/references/native-api-compatibility.md) · [全部参考](./harmonyos-development/references/README.md)
 

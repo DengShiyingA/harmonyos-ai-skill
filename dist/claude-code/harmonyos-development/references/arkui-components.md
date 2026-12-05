@@ -21,7 +21,7 @@ Use this reference when the user asks about ArkUI layout, components, rendering,
 | Layout that responds to its containing component | `ContainerReader` container breakpoints |
 | Paged tabs | `Tabs` / `TabContent` |
 | Swipe carousel | `Swiper` |
-| Navigation shell | `Navigation` / `NavDestination` |
+| Navigation shell | `Navigation` / `NavDestination`; for optional 26.0.1 destination preloading and the ordinary push fallback, see `navigation.md` |
 
 ## Review checklist
 

@@ -4,6 +4,8 @@ Use for ArkTS-to-C/C++ bindings, Native callbacks, TSFN, async work, handle leak
 
 ## Build and declaration contract
 
+The [26.0.1 Release](https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/overview-2601) adds ArkUI animation C APIs and lets DevEco Studio batch import/remove CMake-built shared libraries. These are optional UI and tooling features, not changes to Node-API thread ownership. For a newer C symbol in an app that still supports 26.0.0 devices, follow `native-api-compatibility.md` before linking it.
+
 - Use the DevEco-generated Native C++ scaffold and its matched CMake/toolchain.
 - Link Node-API bindings with `libace_napi.z.so` and include `napi/native_api.h`.
 - Keep the CMake library target, `napi_module.nm_modname`, imported `lib<name>.so`, package metadata, and `.d.ts` exports aligned.
